@@ -1,0 +1,14 @@
+{
+  "name": "collabcanvas-schul-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kleinste Schul-Demo: eine gemeinsame Zeichenflaeche, nur Node-Built-ins und natives HTML/Canvas.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
