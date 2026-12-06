@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CollabCanvas – gemeinsame Zeichenfläche</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>CollabCanvas</h1>
+    <p id="status" class="status" role="status" aria-live="polite">Nicht verbunden</p>
+  </header>
+
+  <main>
+    <section id="join" class="panel">
+      <h2>Beitreten</h2>
+      <form id="join-form">
+        <label for="name">Dein Spitzname</label>
+        <input id="name" name="name" maxlength="24" autocomplete="off" required>
+        <button type="submit">Beitreten</button>
+      </form>
+      <p class="hint">Bitte nur einen ausgedachten Spitznamen verwenden, keinen echten Namen. Es gibt keine Konten.</p>
+      <p id="join-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="board" hidden>
+      <div class="toolbar">
+        <span>Farbe:</span>
+        <span id="colors" class="colors"></span>
+        <label for="width">Stärke:</label>
+        <select id="width"></select>
+        <span id="me" class="me"></span>
+      </div>
+      <div class="layout">
+        <canvas id="canvas" width="1600" height="1000" aria-label="Gemeinsame Zeichenfläche"></canvas>
+        <aside class="panel">
+          <h2>Verbunden</h2>
+          <ul id="people"></ul>
+        </aside>
+      </div>
+      <p id="draw-error" class="error" role="alert"></p>
+      <p class="hint">Alle sehen dieselbe Zeichenfläche. Inhalte liegen nur im Arbeitsspeicher des Servers und sind nach einem Neustart weg.
+        Nicht enthalten in dieser Demo: Chat, Kommentare, Zoom, PNG-Export, Rückgängig, Löschen.</p>
+      <button id="rejoin" type="button" hidden>Neu beitreten</button>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
