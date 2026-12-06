@@ -1,50 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CollabCanvas – gemeinsame Zeichenfläche</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CollabCanvas Erweitert</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
+<section id="join">
+  <form id="joinForm">
     <h1>CollabCanvas</h1>
-    <p id="status" class="status" role="status" aria-live="polite">Nicht verbunden</p>
+    <p>Erfundenen Nickname und Rolle wählen. Keine Registrierung.</p>
+    <label>Nickname <input id="nick" maxlength="24" required autocomplete="off"></label>
+    <label>Rolle
+      <select id="role">
+        <option value="designer">Designer (bearbeitet)</option>
+        <option value="kunde">Kunde (schaut, Feedback)</option>
+        <option value="po">Product Owner (schaut, Feedback)</option>
+      </select>
+    </label>
+    <button type="submit">Beitreten</button>
+    <p id="joinErr" class="err" role="alert"></p>
+  </form>
+</section>
+<main id="app" hidden>
+  <header id="menubar">
+    <strong>CollabCanvas</strong>
+    <span id="me"></span>
+    <span class="grp"><span id="styleGrp"></span></span>
+    <span class="grp">
+      <label>Ansicht
+        <select id="viewMode"><option value="alle">Alle</option><option value="einzeln">Einzeln</option></select>
+      </label>
+      <select id="single" hidden></select>
+      <button id="present" hidden></button>
+      <label><input type="checkbox" id="showFb" checked> Feedback</label>
+    </span>
+    <button id="export">PNG-Export</button>
   </header>
-
-  <main>
-    <section id="join" class="panel">
-      <h2>Beitreten</h2>
-      <form id="join-form">
-        <label for="name">Dein Spitzname</label>
-        <input id="name" name="name" maxlength="24" autocomplete="off" required>
-        <button type="submit">Beitreten</button>
-      </form>
-      <p class="hint">Bitte nur einen ausgedachten Spitznamen verwenden, keinen echten Namen. Es gibt keine Konten.</p>
-      <p id="join-error" class="error" role="alert"></p>
-    </section>
-
-    <section id="board" hidden>
-      <div class="toolbar">
-        <span>Farbe:</span>
-        <span id="colors" class="colors"></span>
-        <label for="width">Stärke:</label>
-        <select id="width"></select>
-        <span id="me" class="me"></span>
-      </div>
-      <div class="layout">
-        <canvas id="canvas" width="1600" height="1000" aria-label="Gemeinsame Zeichenfläche"></canvas>
-        <aside class="panel">
-          <h2>Verbunden</h2>
-          <ul id="people"></ul>
-        </aside>
-      </div>
-      <p id="draw-error" class="error" role="alert"></p>
-      <p class="hint">Alle sehen dieselbe Zeichenfläche. Inhalte liegen nur im Arbeitsspeicher des Servers und sind nach einem Neustart weg.
-        Nicht enthalten in dieser Demo: Chat, Kommentare, Zoom, PNG-Export, Rückgängig, Löschen.</p>
-      <button id="rejoin" type="button" hidden>Neu beitreten</button>
-    </section>
-  </main>
-  <script src="/app.js"></script>
+  <div id="body">
+    <nav id="toolcol"><div id="tools"></div><div class="sep"></div>
+      <button id="undo" title="Eigene Änderung rückgängig (Strg+Z)">↶</button>
+      <button id="del" title="Auswahl löschen (Entf)">🗑</button>
+    </nav>
+    <div id="stage"><canvas id="cv"></canvas><input id="txtIn" hidden maxlength="300" placeholder="Text, Enter"></div>
+    <aside>
+      <section id="cmtBox">
+        <h3>Kommentare</h3>
+        <form id="cmtForm" hidden><textarea id="cmtText" maxlength="300" placeholder="Kommentar zum markierten Punkt"></textarea><button>Senden</button><button type="button" id="cmtCancel">Abbrechen</button></form>
+        <div id="cmts"></div>
+      </section>
+      <section id="layersBox" hidden><h3>Layer</h3><ul id="layers"></ul></section>
+      <section><h3>Teilnehmende</h3><ul id="people"></ul>
+      <h3>Chat</h3><div id="chat"></div>
+      <form id="chatForm"><input id="chatIn" maxlength="300" placeholder="Nachricht" autocomplete="off"><button>Senden</button></form></section>
+    </aside>
+  </div>
+  <footer id="status">
+    <span id="conn" class="pill">…</span>
+    <span class="sp"></span>
+    <span id="online">0 online</span>
+    <span id="themes">0 Themen</span>
+    <span><button id="zout">−</button> <span id="zlabel">100%</span> <button id="zin">+</button> <button id="zfit">1:1</button></span>
+    <span id="coord">x: 0 y: 0</span>
+  </footer>
+  <div id="toast" role="status"></div>
+</main>
+<script src="/app.js"></script>
 </body>
 </html>
